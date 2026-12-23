@@ -1,0 +1,17 @@
+[Unit]
+Description=Cloud Browser Gateway (Selkies HTTPS Auth + Auto-Wake CDP + Idle Sleep)
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/cloud-browser
+EnvironmentFile=/opt/cloud-browser/env
+ExecStart=/usr/bin/node /opt/cloud-browser/gateway.mjs
+Restart=always
+RestartSec=3
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

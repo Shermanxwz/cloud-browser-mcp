@@ -1,0 +1,15 @@
+[Unit]
+Description=Playwright MCP OAuth 2.0 Protected Resource Gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/playwright-mcp-gateway
+ExecStart=/opt/playwright-mcp-gateway/.venv/bin/python3 /opt/playwright-mcp-gateway/gateway.py /etc/playwright-mcp-gateway/config.json
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

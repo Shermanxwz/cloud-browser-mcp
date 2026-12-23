@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+node_modules/
+browsers/
+.env
+*.secret
+.credentials
+config.json
+cloud-browser/env
+cloud-browser/config/

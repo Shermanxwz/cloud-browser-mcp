@@ -1,0 +1,24 @@
+[Unit]
+Description=Playwright Headless Browser MCP Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=playwrightmcp
+Group=playwrightmcp
+WorkingDirectory=/opt/playwright-mcp
+Environment=NODE_ENV=production
+Environment=HOME=/var/tmp/playwright-mcp
+Environment=PLAYWRIGHT_BROWSERS_PATH=/opt/playwright-mcp/browsers
+ExecStartPre=/usr/bin/mkdir -p /var/tmp/playwright-mcp
+ExecStart=/usr/bin/node /opt/playwright-mcp/node_modules/@playwright/mcp/cli.js --host 127.0.0.1 --port 18920 --headless --isolated --sandbox --browser chromium --caps vision,pdf --output-dir /var/tmp/playwright-mcp --output-max-size 104857600 --allowed-hosts *
+Restart=always
+RestartSec=3
+MemoryMax=4G
+UMask=0077
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

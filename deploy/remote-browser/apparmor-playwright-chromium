@@ -1,0 +1,10 @@
+# AppArmor profile allowing Playwright's bundled Chromium to create unprivileged
+# user namespaces for its multi-process sandbox on Ubuntu 24.04+.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile playwright-chromium /opt/playwright-mcp/browsers/**/{chrome,chrome-headless-shell,headless_shell} flags=(unconfined) {
+  userns,
+
+  include if exists <local/playwright-chromium>
+}

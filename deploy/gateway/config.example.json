@@ -1,0 +1,16 @@
+{
+  "public_url": "https://api.example.com/playwright/mcp",
+  "metadata_url": "https://api.example.com/.well-known/oauth-protected-resource/playwright/mcp",
+  "issuer": "https://api.example.com/memorybridge-auth/realms/memorybridge",
+  "introspection_endpoint": "http://127.0.0.1:18080/memorybridge-auth/realms/memorybridge/protocol/openid-connect/token/introspect",
+  "introspection_client_id": "playwright-mcp-resource-server",
+  "introspection_client_secret": "<client-secret>",
+  "allowed_subjects": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "required_scope": "playwright",
+  "upstream_url": "https://browser-node.example.com/__internal/playwright-mcp",
+  "relay_secret": "<relay-secret>",
+  "host": "127.0.0.1",
+  "port": 18768
+}

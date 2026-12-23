@@ -1,0 +1,28 @@
+[Unit]
+Description=Unified Cloud Browser MCP Server (Playwright + Chrome DevTools over CDP)
+After=network-online.target cloud-browser-gateway.service
+Wants=network-online.target cloud-browser-gateway.service
+
+[Service]
+Type=simple
+User=playwrightmcp
+Group=playwrightmcp
+WorkingDirectory=/opt/playwright-mcp
+Environment=NODE_ENV=production
+Environment=HOME=/var/tmp/playwright-mcp
+Environment=PLAYWRIGHT_BROWSERS_PATH=/opt/playwright-mcp/browsers
+Environment=CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS=1
+Environment=CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS=1
+Environment=DEVTOOLS_IDLE_TIMEOUT=5m
+EnvironmentFile=-/etc/playwright-mcp/unified.env
+ExecStartPre=/usr/bin/mkdir -p /var/tmp/playwright-mcp
+ExecStart=/usr/bin/node /opt/playwright-mcp/unified-mcp.mjs --host 127.0.0.1 --port 18920 --cdp-endpoint http://127.0.0.1:19222 --cdp-timeout 30000 --shared-browser-context --caps vision,pdf --output-dir /var/tmp/playwright-mcp --output-max-size 104857600 --allowed-hosts *
+Restart=always
+RestartSec=3
+MemoryMax=4G
+UMask=0077
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

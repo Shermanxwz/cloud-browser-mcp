@@ -1,0 +1,13 @@
+location = /__internal/playwright-mcp {
+    if ($http_x_playwright_relay_secret != "REPLACE_WITH_SHARED_RELAY_SECRET") {
+        return 403;
+    }
+    proxy_pass http://127.0.0.1:18920/mcp;
+    proxy_http_version 1.1;
+    proxy_set_header Host 127.0.0.1:18920;
+    proxy_set_header Connection "";
+    proxy_buffering off;
+    proxy_request_buffering off;
+    proxy_read_timeout 600s;
+    proxy_send_timeout 600s;
+}

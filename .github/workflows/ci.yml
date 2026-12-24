@@ -19,7 +19,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright-core install --with-deps chromium
       - run: python -m unittest discover -s tests -v
       - run: bash -n deploy/remote-browser/install-remote-browser.sh
       - run: node --test
